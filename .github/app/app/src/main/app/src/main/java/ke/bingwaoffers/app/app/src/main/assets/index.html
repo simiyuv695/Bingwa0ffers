@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingwa Offers</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  color: #172033;
+}
+header {
+  background: #075e35;
+  color: white;
+  padding: 24px 16px;
+  text-align: center;
+}
+main {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 16px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+h2 { color: #075e35; }
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+button {
+  background: #087b43;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+.price { color: #087b43; font-weight: bold; }
+footer { text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BINGWA OFFERS</h1>
+  <p>Your bundles, your choice!</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Buy a Bundle</h2>
+<label>Choose your offer</label>
+<select id="offer">
+<option value="19">1GB - 1 Hour - KSh 19</option>
+<option value="20">250MB - 24 Hours - KSh 20</option>
+<option value="23">1GB Tunukiwa - KSh 23</option>
+<option value="25">250MB Patamore - KSh 25</option>
+<option value="53">750MB Patamore - KSh 53</option>
+<option value="55">750MB - 24 Hours - KSh 55</option>
+<option value="99">1.5GB - 24 Hours - KSh 99</option>
+<option value="110">2GB Tunukiwa - KSh 110</option>
+<option value="5">20 SMS - KSh 5</option>
+<option value="10">200 SMS - KSh 10</option>
+<option value="30">1,000 SMS - KSh 30</option>
+<option value="22">45 Minutes - KSh 22</option>
+<option value="51">50 Minutes - KSh 51</option>
+</select>
+
+<label>Safaricom phone number</label>
+<input id="phone" type="tel" placeholder="07XXXXXXXX">
+
+<p>Amount: <span class="price" id="price">KSh 19</span></p>
+
+<button onclick="buy()">Continue to payment</button>
+</div>
+
+<div class="card">
+<h2>M-Pesa Payment</h2>
+<p>Pay using Buy Goods and Services:</p>
+<p><strong>Till Number: 8855930</strong></p>
+<p>After paying, keep your M-Pesa confirmation message.</p>
+</div>
+
+<div class="card">
+<h2>Need Help?</h2>
+<p>Call or WhatsApp: <strong>0799655405</strong></p>
+</div>
+</main>
+
+<footer>
+<p>Bingwa Offers © 2026</p>
+</footer>
+
+<script>
+const offer = document.getElementById("offer");
+const price = document.getElementById("price");
+
+offer.addEventListener("change", () => {
+  price.textContent = "KSh " + offer.value;
+});
+
+function buy() {
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!/^07\d{8}$/.test(phone)) {
+    alert("Enter a valid Safaricom number starting with 07.");
+    return;
+  }
+
+  alert("Your selected offer costs KSh " + offer.value +
+        ". Pay Till 8855930, then contact support with your M-Pesa confirmation.");
+}
+</script>
+</body>
+</html>
